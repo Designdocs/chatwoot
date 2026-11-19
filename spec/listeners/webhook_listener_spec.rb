@@ -294,8 +294,8 @@ describe WebhookListener do
     context 'when webhook secret attribute is not available in the current schema' do
       it 'triggers webhook without raising and sends a nil secret' do
         webhook = create(:webhook, account: account)
-        allow(webhook).to receive(:has_attribute?).with(:secret).and_return(false)
         allow(webhook).to receive(:has_attribute?).and_call_original
+        allow(webhook).to receive(:has_attribute?).with(:secret).and_return(false)
         allow(account.webhooks).to receive(:account_type).and_return([webhook])
 
         expect(WebhookJob).to receive(:perform_later).with(
