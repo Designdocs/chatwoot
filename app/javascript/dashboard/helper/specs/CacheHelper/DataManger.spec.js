@@ -103,6 +103,21 @@ describe('DataManager', () => {
       expect(result).toEqual(newData);
     });
 
+    it('replaces the cache atomically when two refreshes overlap', async () => {
+      const first = [
+        { id: 1, name: 'inbox-1' },
+        { id: 2, name: 'inbox-2' },
+      ];
+      const latest = [{ id: 1, name: 'inbox-1-renamed' }];
+
+      await Promise.all([
+        dataManager.replace({ modelName: 'inbox', data: first }),
+        dataManager.replace({ modelName: 'inbox', data: latest }),
+      ]);
+
+      expect(await dataManager.get({ modelName: 'inbox' })).toEqual(latest);
+    });
+
     it('should replace data whose keys overlap the existing rows', async () => {
       const inboxData = [
         { id: 1, name: 'inbox-1' },

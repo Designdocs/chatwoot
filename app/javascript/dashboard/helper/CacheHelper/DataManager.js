@@ -57,8 +57,13 @@ export class DataManager {
   async replace({ modelName, data }) {
     this.validateModel(modelName);
 
-    await this.db.clear(modelName);
-    return this.push({ modelName, data });
+    const records = Array.isArray(data) ? data : [data];
+    const tx = this.db.transaction(modelName, 'readwrite');
+    await Promise.all([
+      tx.store.clear(),
+      ...records.map(record => tx.store.add(record)),
+      tx.done,
+    ]);
   }
 
   async push({ modelName, data }) {
