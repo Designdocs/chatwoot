@@ -152,6 +152,7 @@
       "DELETE_MESSAGE": "保存时至少需要一个条件",
       "CONTACT_CUSTOM_ATTR_LABEL": "联系人自定义属性",
       "CONVERSATION_CUSTOM_ATTR_LABEL": "对话自定义属性",
+      "CONTAINS_ANY_KEYWORD": "包含任一关键词",
       "PLACEHOLDERS": {
         "CAPTAIN": "Describe what to look for, e.g. customer wants to cancel"
       }

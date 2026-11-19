@@ -3,7 +3,10 @@ import { ref, computed, h, shallowRef, useTemplateRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAccount } from 'dashboard/composables/useAccount';
 import { useConfig } from 'dashboard/composables/useConfig';
-import { useOperators } from 'dashboard/components-next/filter/operators';
+import {
+  FILTER_OPS,
+  useOperators,
+} from 'dashboard/components-next/filter/operators';
 import NextButton from 'dashboard/components-next/button/Button.vue';
 import SidePanel from 'dashboard/components-next/side-panel/SidePanel.vue';
 import {
@@ -86,7 +89,7 @@ const INPUT_TYPE_MAP = {
   date: 'date',
 };
 
-const { t } = useI18n();
+const { t, te } = useI18n();
 const { accountId, isCloudFeatureEnabled, isOnChatwootCloud } = useAccount();
 const { isEnterprise } = useConfig();
 const { operators } = useOperators();
@@ -269,15 +272,24 @@ const filterTypes = computed(() => {
     const options = props.getConditionDropdownValues(attr.key) || [];
 
     const filterOperators = (attr.filterOperators || []).map(op => {
-      const enriched = operators.value[op.value];
-      if (enriched) return enriched;
-      return {
+      const operator = operators.value[op.value] || {
         value: op.value,
         label: t(`FILTER.OPERATOR_LABELS.${op.value}`),
         hasInput: true,
         inputOverride: null,
         icon: h('span', { class: 'i-ph-equals-bold !text-n-blue-11' }),
       };
+      if (
+        attr.key === 'content' &&
+        op.value === FILTER_OPS.CONTAINS &&
+        te('AUTOMATION.CONDITION.CONTAINS_ANY_KEYWORD')
+      ) {
+        return {
+          ...operator,
+          label: t('AUTOMATION.CONDITION.CONTAINS_ANY_KEYWORD'),
+        };
+      }
+      return operator;
     });
 
     return {
