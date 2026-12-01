@@ -42,12 +42,6 @@ count() {
   ' "$1"
 }
 
-# count_tree DIR PATTERN -> number of files containing PATTERN
-count_tree() {
-  [ -d "$1" ] || { echo missing; return; }
-  grep -rlF -- "$2" "$1" 2>/dev/null | wc -l | tr -d ' '
-}
-
 # exact LABEL EXPECTED ACTUAL
 exact() {
   if [ "$3" = "missing" ]; then
@@ -79,7 +73,7 @@ BRANDING=app/javascript/shared/components/Branding.vue
 WEBHOOK=app/listeners/webhook_listener.rb
 CWAPP=lib/chatwoot_app.rb
 SDK_BUILT=public/packs/js/sdk.js
-PACKS=public/packs
+WIDGET_ASSETS=public/vite
 
 [ -f VERSION_CW ] && printf 'Chatwoot %s\n' "$(cat VERSION_CW)"
 
@@ -106,7 +100,16 @@ echo 'built assets'
 exact 'built sdk.js  430px'            1 "$(count "$SDK_BUILT" '430px')"
 exact 'built sdk.js  670px'            1 "$(count "$SDK_BUILT" '670px')"
 exact 'built sdk.js  #7d7d7e33'        2 "$(count "$SDK_BUILT" '7d7d7e33')"
-atleast 'diy-border compiled into packs' 1 "$(count_tree "$PACKS" 'diy-border')"
+widget_theme=missing
+if [ -f "$SDK_BUILT" ] || [ -d "$WIDGET_ASSETS" ]; then
+  widget_theme=$(ruby -rjson -e '
+    root = ARGV.fetch(0)
+    manifest = JSON.parse(File.read(File.join(root, ".vite", "manifest.json")))
+    styles = manifest.fetch("entrypoints/widget.js").fetch("css")
+    puts styles.count { |path| File.read(File.join(root, path)).include?(".diy-border{") }
+  ' "$WIDGET_ASSETS") || widget_theme=0
+fi
+atleast 'diy-border in compiled widget CSS' 1 "$widget_theme"
 
 echo
 printf 'passed %s   failed %s   skipped %s\n' "$PASS" "$FAIL" "$SKIP"

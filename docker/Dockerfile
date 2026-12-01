@@ -34,7 +34,7 @@ COPY --from=imagequant-packages /runtime-apks/ /packages/
 
 # pre-build stage
 FROM node:24.22.1-alpine3.24 AS node
-FROM ruby:3.4.12-alpine3.24 AS pre-builder
+FROM ruby:3.4.13-alpine3.24 AS pre-builder
 
 ARG NODE_VERSION="24.22.1"
 ARG PNPM_VERSION="10.2.0"
@@ -132,7 +132,7 @@ RUN rm -rf /gems/ruby/3.4.0/cache/*.gem \
   && rm .gitignore
 
 # final build stage
-FROM ruby:3.4.12-alpine3.24
+FROM ruby:3.4.13-alpine3.24
 
 ARG NODE_VERSION="24.22.1"
 ARG PNPM_VERSION="10.2.0"

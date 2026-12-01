@@ -4,7 +4,7 @@ ARG NODE_VERSION=24.22.1
 # The published codespace base currently supports amd64 only.
 ARG CODESPACE_PLATFORM=linux/amd64
 FROM --platform=${CODESPACE_PLATFORM} node:${NODE_VERSION}-bookworm-slim AS node
-FROM --platform=${CODESPACE_PLATFORM} ghcr.io/chatwoot/chatwoot_codespace:latest
+FROM --platform=${CODESPACE_PLATFORM} ghcr.io/chatwoot/chatwoot_codespace:ruby-3.4.13
 
 USER root
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
