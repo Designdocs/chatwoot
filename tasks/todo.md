@@ -1,3 +1,23 @@
+# Administrator message editing release (2026-12-14)
+
+## Plan
+
+- [x] Implement administrator-only editing of sent message text and document it (`docs/local-message-editing.md`).
+- [x] Rebase onto the latest release branch, build a clean linux/amd64 candidate, and validate it.
+- [x] Push the source commits and publish the tested image; verify the remote digest.
+
+## Review
+
+- Feature commit `4e5252562f` adds `PATCH .../messages/:id/edit_content` (administrators only), the context-menu edit dialog, and the Edited label. Local request specs (9 temporary examples), the existing messages controller spec (27), and 357 related Vitest examples passed; temporary specs were not committed.
+- The first clean build failed: `apk upgrade` now installs apk-tools 3.0.12, which refuses cached Alpine indexes when `--keys-dir` trusts only the local package key. Commit `f3698426a6` adds `--repositories-file /dev/null` to the three offline local-package installs. Buildx static checks passed; the non-production branch of that change was not built.
+- Clean snapshot `f3698426a62864a841eba9a9be1c0af0857c51ce` built for linux/amd64 with `--pull --no-cache` and `CURL_TEST_FLAGS='!feat:ipv6'` (known BuildKit IPv6 loopback limit). Bases: ruby 3.4.12-alpine3.24 `sha256:68d60620…`, node 24.22.3-alpine3.24 `sha256:116b800c…`, alpine 3.24 `sha256:f59abe65…`.
+- The `curl-checks` target ran in an ordinary network-disabled container: 1,682 of 1,682 runnable tests passed (2,138 considered), IPv6 enabled. Its libcurl SHA-256 `b3c73dfa7b6f2cabdbc162c16449594bad514d84e573dc9b2bd5f584902c77f0` matches the candidate.
+- Candidate checks: embedded source revision and six source checksums matched; Ruby 3.4.12, Node 24.22.3, Alpine 3.24.4; compiled assets contain the edit endpoint and zh_CN strings; vips PNG/JPEG/WebP round trips, JSON, pg, Nokogiri, and gRPC loaded. Package inventory (101 packages) matches the previous image except Alpine 3.24 updates: apk-tools 3.0.12, busybox r32, glib 2.88.4, OpenSSL 3.5.10, expat 2.11.0, libffi 3.8.3, libpq/postgresql18-client 18.7, libseccomp 2.6.2, libxml2 2.13.9-r5, xz 5.8.5, zstd 1.6.0, postgresql-common r1. No vulnerability scan was run for this release.
+- Production-mode check with isolated PostgreSQL 16 and Redis on an internal network: agent edit 401, administrator edit 200 with `original_content` kept, blank content 422, login 200, `/privacy` and `/terms` 200 without session cookies. A fresh database needs `db:migrate` after the first `db:chatwoot_prepare` because `db/schema.rb` lags migration `20261022013633`; existing deployments are unaffected.
+- Published `smusiczz/chatwoot:release-4.19.0` as OCI index `sha256:4a7d5912cb6fca8f216d310f65e2407f5f918a078905bc8afc096762651fb19f` (linux/amd64 manifest `sha256:2e5d29aba9c8d9397ef1a718a30687a5cbac0358530f75e13467ecb0a37dc871` plus provenance), replacing `sha256:9eaea42481a7b59bc3412e8ebcc2048f408c77f410b81d3bf0ec8d77d0492820`. The registry index digest equals the tested local image. Not deployed; no live conversation test.
+
+---
+
 # Alpine 3.24 Node security update (2026-11-13)
 
 ## Plan

@@ -52,6 +52,19 @@ comment, except JSON translations. Merge upstream changes into these files while
 keeping the entries; do not restore whole files from upstream. If upstream ships
 its own message editing, compare it with this feature before dropping either.
 
+## Published release evidence
+
+- Feature commit: `4e5252562f`. Image source revision (includes the Dockerfile
+  apk fix): `f3698426a62864a841eba9a9be1c0af0857c51ce`.
+- Published `smusiczz/chatwoot:release-4.19.0` on December 14, 2026 as OCI index
+  `sha256:4a7d5912cb6fca8f216d310f65e2407f5f918a078905bc8afc096762651fb19f`
+  (linux/amd64 manifest
+  `sha256:2e5d29aba9c8d9397ef1a718a30687a5cbac0358530f75e13467ecb0a37dc871`,
+  plus a BuildKit provenance attestation). It replaces
+  `sha256:9eaea42481a7b59bc3412e8ebcc2048f408c77f410b81d3bf0ec8d77d0492820`.
+- No database migration. Deploy by pulling the tag and recreating `rails` and
+  `sidekiq` (see `docs/local-legal-pages.md`), then run the checks below.
+
 ## Verification after upgrades
 
 1. As an administrator, edit an agent reply in a live chat widget conversation
