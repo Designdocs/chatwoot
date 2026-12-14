@@ -16,6 +16,7 @@ import MenuItem from '../../../components/widgets/conversation/contextMenu/menuI
 import { useTrack } from 'dashboard/composables';
 import NextButton from 'dashboard/components-next/button/Button.vue';
 import ReportCaptainMessageDialog from './ReportCaptainMessageDialog.vue';
+import EditMessageDialog from './EditMessageDialog.vue';
 
 export default {
   components: {
@@ -24,6 +25,7 @@ export default {
     ContextMenu,
     NextButton,
     ReportCaptainMessageDialog,
+    EditMessageDialog,
   },
   props: {
     message: {
@@ -59,6 +61,7 @@ export default {
     return {
       isCannedResponseModalOpen: false,
       showDeleteModal: false,
+      showEditDialog: false,
     };
   },
   computed: {
@@ -163,6 +166,11 @@ export default {
     closeDeleteModal() {
       this.showDeleteModal = false;
     },
+    openEditDialog() {
+      this.handleClose();
+      this.showEditDialog = true;
+      this.$nextTick(() => this.$refs.editDialog?.open());
+    },
     openReportDialog() {
       this.handleClose();
       this.$refs.reportDialog?.open();
@@ -231,6 +239,15 @@ export default {
           @click.stop="handleReplyTo"
         />
         <MenuItem
+          v-if="enabledOptions['edit']"
+          :option="{
+            icon: 'edit',
+            label: $t('CONVERSATION.CONTEXT_MENU.EDIT'),
+          }"
+          variant="icon"
+          @click.stop="openEditDialog"
+        />
+        <MenuItem
           v-if="enabledOptions['copy']"
           :option="{
             icon: 'clipboard',
@@ -289,6 +306,15 @@ export default {
         />
       </div>
     </ContextMenu>
+    <EditMessageDialog
+      v-if="showEditDialog && enabledOptions['edit']"
+      ref="editDialog"
+      :conversation-id="conversationId"
+      :message-id="messageId"
+      :content="message.editable_content"
+      :is-email-inbox="message.is_email_inbox"
+      :is-private="message.private"
+    />
     <ReportCaptainMessageDialog
       v-if="enabledOptions['report']"
       ref="reportDialog"

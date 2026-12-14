@@ -7,6 +7,8 @@
       "WELCOME_MESSAGE_LABEL": "Pre-filled message: ",
       "REPLIED_BELOW": "Customer replied below"
     },
+    "EDITED": "已编辑",
+    "EDITED_AT": "编辑于 {time}",
     "SELECT_A_CONVERSATION": "请从左侧窗格选择一个对话",
     "CSAT_REPLY_MESSAGE": "请为会话评分",
     "404": "抱歉，我们找不到对话。请重试",
@@ -399,6 +401,16 @@
       "ASSIGN": "分配"
     },
     "CONTEXT_MENU": {
+      "EDIT": "编辑",
+      "EDIT_MESSAGE": {
+        "TITLE": "编辑消息",
+        "SAVE": "保存",
+        "EMAIL_WARNING": "仅修改本系统中保存的内容，客户已收到的邮件不会改变。",
+        "CHANNEL_WARNING": "网站聊天窗口会立即显示修改后的内容；其他渠道只修改本系统中保存的内容，客户收到的原消息不会改变。",
+        "NOTE": "修改这条私信备注的内容。",
+        "SUCCESS": "消息已更新",
+        "ERROR": "消息更新失败，请重试。"
+      },
       "COPY": "复制",
       "REPLY_TO": "对这条消息进行回复",
       "FORWARD_EMAIL": "Forward email",

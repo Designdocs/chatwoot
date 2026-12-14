@@ -14,6 +14,11 @@
 - Keep the legal controller, templates, stylesheet entrypoint, and Tailwind configuration, plus the two route entries and `en.legal_pages` translations. Merge shared files such as `config/routes.rb` and `config/locales/en.yml`; do not overwrite them with upstream copies that remove local functionality.
 - Before publishing an upgraded image, verify both pages and their compiled CSS work without signing in. Existing customization checks alone do not cover these legal pages. See `docs/local-legal-pages.md` for the file inventory, release evidence, and deployment instructions.
 
+## Administrator Message Editing: Preserve During Upgrades
+
+- Administrator-only editing of sent message text (added 2026-12-13) is an intentional fork customization. It edits only Chatwoot's stored copy and broadcasts `message.updated`; it never resends to external channels.
+- Shared files carry the change, marked with `Local customization` comments: the conversation messages controller and route, message API client, conversations store actions, `Message.vue`, `MessageMeta.vue`, `MessageContextMenu.vue`, and the `en`/`zh_CN` conversation translations. Merge upstream changes into them while keeping these entries. See `docs/local-message-editing.md` for the file inventory and post-upgrade checks.
+
 ## Build, Test, and Lint
 
 - **Ruby setup**: Use the version in `.ruby-version` through `rbenv`. Before Ruby commands, run `eval "$(rbenv init -)"`; use `bundle exec` for Rails, RSpec, and RuboCop.
