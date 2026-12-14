@@ -7,6 +7,8 @@
       "WELCOME_MESSAGE_LABEL": "Pre-filled message: ",
       "REPLIED_BELOW": "Customer replied below"
     },
+    "EDITED": "Edited",
+    "EDITED_AT": "Edited on {time}",
     "SELECT_A_CONVERSATION": "Please select a conversation from left pane",
     "CSAT_REPLY_MESSAGE": "Please rate the conversation",
     "404": "Sorry, we cannot find the conversation. Please try again",
@@ -388,6 +390,16 @@
       "ASSIGN": "Assign"
     },
     "CONTEXT_MENU": {
+      "EDIT": "Edit",
+      "EDIT_MESSAGE": {
+        "TITLE": "Edit message",
+        "SAVE": "Save",
+        "EMAIL_WARNING": "This only corrects the copy saved here. The email the customer already received will not change.",
+        "CHANNEL_WARNING": "The live chat widget shows the new text right away. On other channels, only the copy saved here changes and the customer keeps the original message.",
+        "NOTE": "Correct the text of this private note.",
+        "SUCCESS": "Message updated",
+        "ERROR": "Could not update the message. Please try again."
+      },
       "COPY": "Copy",
       "REPLY_TO": "Reply to this message",
       "FORWARD_EMAIL": "Forward email",

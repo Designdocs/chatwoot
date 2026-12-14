@@ -41,6 +41,13 @@ const readableTime = computed(() =>
 
 const exactTime = computed(() => exactTimestamp(createdAt.value));
 
+// Local customization: marks messages corrected through the administrator edit action
+const editedTime = computed(() => {
+  const editedAt = contentAttributes.value?.editedAt;
+  if (!editedAt || contentAttributes.value?.deleted) return null;
+  return exactTimestamp(Math.floor(new Date(editedAt).getTime() / 1000));
+});
+
 const showStatusIndicator = computed(() => {
   if (isPrivate.value) return false;
   // Don't show status for failed messages, we already show error message
@@ -149,6 +156,15 @@ const statusToShow = computed(() => {
         {{ readableTime }}
       </time>
     </div>
+    <span
+      v-if="editedTime"
+      v-tooltip.top="{
+        content: $t('CONVERSATION.EDITED_AT', { time: editedTime }),
+        delay: { show: 500, hide: 0 },
+      }"
+    >
+      {{ $t('CONVERSATION.EDITED') }}
+    </span>
     <Icon v-if="isPrivate" icon="i-lucide-lock-keyhole" class="size-3" />
     <MessageStatus v-if="showStatusIndicator" :status="statusToShow" />
   </div>
