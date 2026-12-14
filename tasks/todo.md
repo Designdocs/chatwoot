@@ -1,3 +1,23 @@
+# Administrator message editing on 4.20.2 (2026-12-14)
+
+## Plan
+
+- [x] Port administrator-only message editing onto `release-4.20.2` (`817c370b95`, the production image source) in `feature/message-edit-4.20.2`.
+- [x] Fix the offline local-package installs for apk-tools 3.0.12 and build a clean linux/amd64 candidate.
+- [x] Validate locally, push the branch, publish `release-4.20.2-msgedit`, and verify the remote digest.
+
+## Review
+
+- Commits: `66d55e6215` (feature, `AGENTS.md` conflict resolved by keeping the 4.20.2 text and adding the feature section) and `8072202e62` (`--repositories-file /dev/null` for the three `apk add --no-network --keys-dir` installs; apk-tools 3.0.12 otherwise refuses cached Alpine indexes and the build exits 99).
+- Local checks: RSpec in a Ruby 3.4.13 container with PostgreSQL 16 and Redis, 38 examples (9 temporary feature examples plus the existing messages controller spec), 0 failures; 366 related Vitest examples passed; ESLint, RuboCop, and Prettier clean. Temporary specs were not committed.
+- Clean snapshot built with `--pull --no-cache` and `CURL_TEST_FLAGS='!feat:ipv6'`. Bases: ruby 3.4.13-alpine3.24 `sha256:6da3ea1a…`, node 24.22.1-alpine3.24 `sha256:06d7adf3…`, alpine 3.24 `sha256:f59abe65…`. The network-disabled `curl-checks` run passed 1,682 of 1,682 runnable tests (2,138 considered), IPv6 enabled; libcurl SHA-256 `b3c73dfa…` matches the candidate.
+- Candidate: embedded revision, VERSION_CW 4.20.2, and six source checksums matched; Ruby 3.4.13, Node 24.22.1, Alpine 3.24.4; compiled assets contain the edit endpoint and zh_CN strings. Compared with production `release-4.20.2` (built from `817c370b95`), the same 101 packages are installed with Alpine 3.24 updates only: apk-tools 3.0.12, OpenSSL 3.5.10, libffi 3.8.3, libseccomp 2.6.2, xz 5.8.5, postgresql-common r1. No vulnerability scan was run.
+- Production-mode check on an internal network: agent edit 401, administrator edit 200 keeping `original_content`, blank content 422, `/privacy` and `/terms` 200 without cookies. `/app/login` redirects to installation onboarding on a fresh database, identical to the production image.
+- Published `smusiczz/chatwoot:release-4.20.2-msgedit` as OCI index `sha256:f4077a1bfb8d6036a1cb2928ece78ed95aafa7818d4272591e8fea6c86cd4831` (linux/amd64 `sha256:f6851382f6d9eb9efd4db9aff46c79963c06c862cbafaadb86251f24e339812f`); it equals the tested image. `release-4.20.2` stays `sha256:7bb04fae0b33c7abf6945cde6752ab70bdb32b2f3a2a38f9dd782d4509a7ecf0`. Not deployed.
+- Earlier this session the feature was mistakenly built on `release-4.19.0`: its four commits were reverted in `ec4554b5e3` and `release-4.19.0` was restored to `sha256:9eaea42481a7b59bc3412e8ebcc2048f408c77f410b81d3bf0ec8d77d0492820`.
+
+---
+
 # Publish the image with public legal pages (2026-10-24)
 
 ## Plan

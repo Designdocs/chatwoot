@@ -52,6 +52,23 @@ comment, except JSON translations. Merge upstream changes into these files while
 keeping the entries; do not restore whole files from upstream. If upstream ships
 its own message editing, compare it with this feature before dropping either.
 
+## Published image
+
+- Branch `feature/message-edit-4.20.2`, based on `release-4.20.2` at
+  `817c370b95` (the source of the production `release-4.20.2` image).
+  Image source revision: `8072202e626385bc9229495299c097b2a9b43dd5`.
+- Published `smusiczz/chatwoot:release-4.20.2-msgedit` on December 14, 2026
+  as OCI index
+  `sha256:f4077a1bfb8d6036a1cb2928ece78ed95aafa7818d4272591e8fea6c86cd4831`
+  (linux/amd64 manifest
+  `sha256:f6851382f6d9eb9efd4db9aff46c79963c06c862cbafaadb86251f24e339812f`,
+  plus a BuildKit provenance attestation). `release-4.20.2` itself is
+  unchanged.
+- No database migration. To deploy, change both the `rails` and `sidekiq`
+  images in the server's Compose file from `smusiczz/chatwoot:release-4.20.2`
+  to `smusiczz/chatwoot:release-4.20.2-msgedit`, then pull and recreate only
+  those services. Roll back by restoring the previous tag and recreating them.
+
 ## Verification after upgrades
 
 1. As an administrator, edit an agent reply in a live chat widget conversation
