@@ -97,10 +97,8 @@ COPY Gemfile Gemfile.lock ./
 # adding xz as nokogiri was failing to build libxml
 # https://github.com/chatwoot/chatwoot/issues/4045
 RUN apk update && apk add --no-cache build-base musl ruby-full ruby-dev gcc make musl-dev openssl openssl-dev g++ linux-headers xz vips
-# apk-tools 3.0.12 refuses cached Alpine indexes when only the local key is trusted; local installs need none
 RUN --mount=type=bind,from=security-packages,target=/tmp/security-packages \
-  apk add --no-network --keys-dir /tmp/security-packages/keys --repositories-file /dev/null \
-  /tmp/security-packages/packages/*.apk
+  apk add --no-network --keys-dir /tmp/security-packages/keys /tmp/security-packages/packages/*.apk
 RUN bundle config set --local force_ruby_platform true
 
 # Do not install development or test gems in production
@@ -165,7 +163,7 @@ RUN --mount=type=bind,from=security-packages,target=/tmp/security-packages \
   tzdata \
   postgresql-client \
   vips \
-  && apk add --no-network --keys-dir /tmp/security-packages/keys --repositories-file /dev/null \
+  && apk add --no-network --keys-dir /tmp/security-packages/keys \
     /tmp/security-packages/packages/libcurl-*.apk /tmp/security-packages/packages/libimagequant-*.apk \
   && gem install bundler -v "$BUNDLER_VERSION"
 
@@ -179,8 +177,7 @@ RUN --mount=type=bind,from=node,source=/usr/local/lib/node_modules,target=/tmp/n
   if [ "$RAILS_ENV" != "production" ]; then \
   cp -a /tmp/node_modules /usr/local/lib/node_modules \
   && apk add --no-cache build-base git imagemagick \
-  && apk add --no-network --keys-dir /tmp/security-packages/keys --repositories-file /dev/null \
-    /tmp/security-packages/packages/curl-*.apk \
+  && apk add --no-network --keys-dir /tmp/security-packages/keys /tmp/security-packages/packages/curl-*.apk \
   && ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
   && ln -s /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx \
   && npm install -g pnpm@${PNPM_VERSION} \

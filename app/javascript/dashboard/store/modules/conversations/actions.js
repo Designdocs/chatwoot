@@ -504,19 +504,6 @@ const actions = {
     }
   },
 
-  // Local customization: administrator-only correction of sent message text
-  editMessageContent: async (
-    { commit },
-    { conversationId, messageId, content }
-  ) => {
-    const { data } = await MessageApi.editContent(
-      conversationId,
-      messageId,
-      content
-    );
-    commit(types.ADD_MESSAGE, data);
-  },
-
   deleteConversation: async ({ commit, dispatch }, conversationId) => {
     try {
       await ConversationApi.delete(conversationId);

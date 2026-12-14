@@ -51,7 +51,6 @@ import ForwardedEmailBanner from './forward/ForwardedEmailBanner.vue';
 import ContextMenu from 'dashboard/modules/conversations/components/MessageContextMenu.vue';
 import { useBranding } from 'shared/composables/useBranding';
 import { useTranslations } from 'dashboard/composables/useTranslations';
-import { useAdmin } from 'dashboard/composables/useAdmin';
 
 /**
  * @typedef {Object} Attachment
@@ -161,7 +160,6 @@ const { replaceInstallationName } = useBranding();
 const autoTranslate = useMapGetter('getAutoTranslate');
 const translationState = useMapGetter('getMessageTranslationState');
 const showingOriginal = ref(false);
-const { isAdmin } = useAdmin();
 const contactSide = computed(() =>
   isContactSide(props.messageType, props.sender?.type ?? props.senderType)
 );
@@ -417,10 +415,6 @@ const payloadForContextMenu = computed(() => {
     content_attributes: props.contentAttributes,
     content: displayedContent.value,
     conversation_id: props.conversationId,
-    // Local customization: data for the administrator-only edit dialog
-    editable_content: props.content,
-    private: props.private,
-    is_email_inbox: props.isEmailInbox,
   };
 });
 
@@ -439,17 +433,6 @@ const contextMenuEnabledOptions = computed(() => {
       (hasText || hasAttachments) &&
       !isFailedOrProcessing &&
       !isMessageDeleted.value,
-    // Local customization: administrators can correct text sent by agents
-    edit:
-      isAdmin.value &&
-      isOutgoing &&
-      hasText &&
-      props.contentType === CONTENT_TYPES.TEXT &&
-      (props.sender?.type ?? props.senderType)?.toLowerCase() ===
-        SENDER_TYPES.USER.toLowerCase() &&
-      props.status !== MESSAGE_STATUS.FAILED &&
-      !isMessageDeleted.value &&
-      !props.contentAttributes?.forwardedMessageId,
     cannedResponse: isOutgoing && hasText && !isMessageDeleted.value,
     copyLink: !isFailedOrProcessing,
     translate:

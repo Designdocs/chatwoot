@@ -113,14 +113,6 @@ class MessageApi extends ApiClient {
     return axios.delete(`${this.url}/${conversationID}/messages/${messageId}`);
   }
 
-  // Local customization: administrator-only correction of sent message text
-  editContent(conversationID, messageId, content) {
-    return axios.patch(
-      `${this.url}/${conversationID}/messages/${messageId}/edit_content`,
-      { content }
-    );
-  }
-
   retry(conversationID, messageId) {
     return axios.post(
       `${this.url}/${conversationID}/messages/${messageId}/retry`

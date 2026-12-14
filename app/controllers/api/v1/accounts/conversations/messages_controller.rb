@@ -1,6 +1,5 @@
 class Api::V1::Accounts::Conversations::MessagesController < Api::V1::Accounts::Conversations::BaseController
   before_action :ensure_api_inbox, only: :update
-  before_action :check_admin_authorization?, only: :edit_content
 
   def index
     @messages = message_finder.perform
@@ -26,17 +25,6 @@ class Api::V1::Accounts::Conversations::MessagesController < Api::V1::Accounts::
                       content_attributes: message.content_attributes.slice('forwarded_message_id').merge(deleted: true))
       message.attachments.destroy_all
     end
-  end
-
-  # Local customization: administrator-only correction of sent message text
-  def edit_content
-    content = params.require(:content)
-    return render_could_not_create_error('Content must be a string') unless content.is_a?(String)
-
-    service = Messages::ContentEditService.new(message: message, content: content, editor: Current.user)
-    return render_could_not_create_error('This message cannot be edited') unless service.editable?
-
-    @message = service.perform
   end
 
   def retry
