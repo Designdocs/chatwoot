@@ -33,19 +33,19 @@ survive future upstream pulls, merges, and image rebuilds.
 
 ## Files to preserve
 
-| File                                                                    | Required local behavior                                     |
-| ----------------------------------------------------------------------- | ----------------------------------------------------------- |
-| `app/services/messages/content_edit_service.rb`                         | Eligibility rules and the content/attribute update.         |
-| `app/controllers/api/v1/accounts/conversations/messages_controller.rb`  | `edit_content` action and its admin-only `before_action`.   |
-| `app/views/api/v1/accounts/conversations/messages/edit_content.json.jbuilder` | Response with the updated message.                    |
-| `config/routes.rb`                                                      | `patch :edit_content` in the conversation messages member block. |
-| `app/javascript/dashboard/api/inbox/message.js`                         | `editContent` API call.                                     |
-| `app/javascript/dashboard/store/modules/conversations/actions.js`       | `editMessageContent` action.                                |
-| `app/javascript/dashboard/modules/conversations/components/EditMessageDialog.vue` | Edit dialog.                                      |
-| `app/javascript/dashboard/modules/conversations/components/MessageContextMenu.vue` | **Edit** menu item and dialog mount.             |
-| `app/javascript/dashboard/components-next/message/Message.vue`          | `edit` option rule and context-menu payload fields.         |
-| `app/javascript/dashboard/components-next/message/MessageMeta.vue`      | **Edited** label.                                           |
-| `app/javascript/dashboard/i18n/locale/{en,zh_CN}/conversation.json`     | `CONVERSATION.EDITED*` and `CONTEXT_MENU.EDIT*` strings.    |
+| File                                                                               | Required local behavior                                          |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `app/services/messages/content_edit_service.rb`                                    | Eligibility rules and the content/attribute update.              |
+| `app/controllers/api/v1/accounts/conversations/messages_controller.rb`             | `edit_content` action and its admin-only `before_action`.        |
+| `app/views/api/v1/accounts/conversations/messages/edit_content.json.jbuilder`      | Response with the updated message.                               |
+| `config/routes.rb`                                                                 | `patch :edit_content` in the conversation messages member block. |
+| `app/javascript/dashboard/api/inbox/message.js`                                    | `editContent` API call.                                          |
+| `app/javascript/dashboard/store/modules/conversations/actions.js`                  | `editMessageContent` action.                                     |
+| `app/javascript/dashboard/modules/conversations/components/EditMessageDialog.vue`  | Edit dialog.                                                     |
+| `app/javascript/dashboard/modules/conversations/components/MessageContextMenu.vue` | **Edit** menu item and dialog mount.                             |
+| `app/javascript/dashboard/components-next/message/Message.vue`                     | `edit` option rule and context-menu payload fields.              |
+| `app/javascript/dashboard/components-next/message/MessageMeta.vue`                 | **Edited** label.                                                |
+| `app/javascript/dashboard/i18n/locale/{en,zh_CN}/conversation.json`                | `CONVERSATION.EDITED*` and `CONTEXT_MENU.EDIT*` strings.         |
 
 Every local change in shared files is marked with a `Local customization`
 comment, except JSON translations. Merge upstream changes into these files while
