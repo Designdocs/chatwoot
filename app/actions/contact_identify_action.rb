@@ -79,6 +79,8 @@ class ContactIdentifyAction
     if existing_contact.identifier.present? && existing_contact.identifier != params[:identifier]
       # we will remove attribute from update list
       @attributes_to_update.delete(key)
+      # Agents still see the email the visitor typed, but it is neither attached nor used to merge.
+      @unverified_email = params[:email] if key == :email
       return false
     end
 
@@ -145,8 +147,9 @@ class ContactIdentifyAction
   end
 
   def additional_attributes
-    return @contact.additional_attributes if params[:additional_attributes].blank?
-
-    (@contact.additional_attributes || {}).deep_merge(params[:additional_attributes].stringify_keys)
+    attributes = @contact.additional_attributes
+    attributes = (attributes || {}).deep_merge(params[:additional_attributes].stringify_keys) if params[:additional_attributes].present?
+    attributes = (attributes || {}).merge('unverified_email' => @unverified_email) if @unverified_email
+    attributes
   end
 end

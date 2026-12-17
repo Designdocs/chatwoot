@@ -136,6 +136,19 @@ describe ContactIdentifyAction do
         expect(identified_contact.reload.name).to eq 'Customer'
       end
 
+      it 'keeps the typed email as unverified on an inbox that requires identity validation' do
+        contact_inbox.inbox.channel.update!(hmac_mandatory: true)
+        contact.update!(additional_attributes: { 'city' => 'Paris' })
+        identified_contact = create(:contact, account: account, identifier: 'customer-1', email: 'customer@test.com')
+
+        result = described_class.new(contact: contact, contact_inbox: contact_inbox, params: { email: 'customer@test.com', name: 'Visitor' }).perform
+
+        expect(result.id).to eq contact.id
+        expect(result.reload.email).to be_nil
+        expect(result.additional_attributes).to eq('city' => 'Paris', 'unverified_email' => 'customer@test.com')
+        expect(identified_contact.reload.additional_attributes).not_to have_key('unverified_email')
+      end
+
       it 'does not merge a contact that has its own identifier into another identified contact' do
         contact.update!(identifier: 'visitor-1')
         contact_inbox.update!(hmac_verified: true)
